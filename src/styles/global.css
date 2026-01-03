@@ -1,0 +1,217 @@
+@import './variables.css';
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    background-image: var(--bg-shape-1), var(--bg-shape-2), var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Utilities */
+.glass-panel {
+    background: var(--bg-glass);
+    backdrop-filter: var(--backdrop-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 1rem;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-container {
+    padding: var(--spacing-lg);
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 350px 1fr;
+    }
+}
+
+/* Sidebar & Layout Responsive */
+.sidebar {
+    width: 280px;
+    height: calc(100vh - 3rem);
+    margin: 1.5rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    transition: transform 0.3s ease;
+    z-index: 50;
+}
+
+.sidebar-placeholder {
+    width: 280px;
+    flex-shrink: 0;
+    margin: 1.5rem;
+    transition: width 0.3s ease, margin 0.3s ease;
+}
+
+.sidebar-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Mobile Nav (Hidden by default) */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: rgba(15, 23, 42, 0.85);
+    /* Darker blur for readability */
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 100;
+    padding: 0 1rem;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0.5rem;
+    border-radius: 1.5rem 1.5rem 0 0;
+}
+
+/* Mobile Responsive Breakpoints */
+@media (max-width: 1024px) {
+
+    /* Tablet: Small Sidebar */
+    .sidebar {
+        width: 80px;
+        padding: 1.5rem 0.5rem;
+    }
+
+    .sidebar-placeholder {
+        width: 80px;
+    }
+
+    .sidebar-label,
+    .sidebar h2,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar nav button {
+        justify-content: center;
+        padding: 0.75rem !important;
+    }
+
+    .sidebar-header {
+        margin-bottom: 1rem !important;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Mobile: Bottom Nav */
+    .sidebar {
+        display: none;
+    }
+
+    .sidebar-placeholder {
+        display: none;
+    }
+
+    .mobile-nav {
+        display: flex;
+    }
+
+    .page-container {
+        padding: 1rem;
+    }
+
+    #root>div {
+        display: block !important;
+        /* Stack vertically */
+    }
+
+    main {
+        padding: 1rem 1rem 6rem 1rem !important;
+        /* Bottom padding for nav */
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* Adjust Layout for Mobile */
+    .glass-panel {
+        border-radius: 0.75rem;
+    }
+}
+
+.mobile-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0.5rem;
+    color: var(--text-secondary);
+    background: transparent;
+    font-size: 0.7rem;
+    flex: 1;
+}
+
+.mobile-nav .nav-item.active {
+    color: var(--text-accent);
+}
+
+.mobile-nav .nav-scroll-area {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.5rem;
+    flex: 1;
+    /* Hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.mobile-nav .nav-scroll-area::-webkit-scrollbar {
+    display: none;
+}
